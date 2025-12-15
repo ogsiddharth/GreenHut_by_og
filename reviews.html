@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reviews — Green Hut</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <i class="fas fa-leaf"></i> Green Hut
+        </a>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+            <li class="nav-item"><a href="booking.html" class="nav-link">Book Table</a></li>
+            <li class="nav-item"><a href="tracking.html" class="nav-link">Track Order</a></li>
+            <li class="nav-item"><a href="staff.html" class="nav-link">Staff</a></li>
+            
+            <li class="nav-item cart-icon-container">
+                <a href="menu.html" class="nav-link">
+                    <i class="fas fa-shopping-bag"></i> 
+                    <span id="cart-count">0</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+  <main class="container">
+    <h2 class="page-title">Ratings & Reviews</h2>
+
+    <div class="reviews-container">
+      <div id="reviews-list" class="reviews-list"></div>
+      <div class="review-form-container">
+        <h3>Write a Review</h3>
+        <form id="review-form">
+          <div class="rating-input">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+            <input type="hidden" id="review-rating" value="5">
+          </div>
+          <textarea id="review-text" placeholder="Share your experience..." required></textarea>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

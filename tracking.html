@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Green Hut</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        /* --- NAVBAR FIXES --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #2ecc71; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        
+        .nav-menu { display: flex; list-style: none; gap: 20px; margin: 0; padding: 0; }
+        .nav-link { text-decoration: none; color: #333; font-weight: 500; }
+        .nav-link.active { color: #2ecc71; }
+        
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media screen and (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Hide default menu on mobile */
+                flex-direction: column;
+                position: absolute;
+                top: 70px; left: 0; width: 100%;
+                background: white;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px 0;
+            }
+            .nav-menu.active { display: flex; } /* Show when active */
+            .hamburger { display: block; } /* Show hamburger on mobile */
+        }
+
+        /* --- TRACKING CARD STYLES --- */
+        body { font-family: 'Poppins', sans-serif; background: #f4f4f4; margin: 0; }
+        #app-container { max-width: 800px; margin: 20px auto; padding: 20px; }
+        
+        .order-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            padding: 20px;
+            border-left: 5px solid #2ecc71;
+        }
+        .order-header { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px; font-weight: bold; }
+        
+        /* Steps */
+        .status-steps { display: flex; justify-content: space-between; margin-top: 20px; text-align: center; }
+        .step { font-size: 0.9rem; color: #ccc; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .step i { font-size: 1.2rem; }
+        .step.completed, .step.active { color: #2ecc71; font-weight: bold; }
+
+        /* Address Input Box */
+        .delivery-action-box { margin-top: 15px; background: #f0fff4; padding: 15px; border-radius: 8px; border: 1px dashed #2ecc71; }
+        .input-group { display: flex; gap: 10px; margin-top: 10px; }
+        .addr-input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
+        .btn-whatsapp {
+            background: #25D366; color: white; border: none; padding: 10px 15px; border-radius: 5px; 
+            cursor: pointer; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 5px;
+        }
+        
+        @media (max-width: 600px) {
+            .input-group { flex-direction: column; }
+            .btn-whatsapp { justify-content: center; }
+        }
+        /* =========================
+   UNIVERSAL NAVBAR STYLES
+   ========================= */
+
+/* Navbar Container */
+.navbar {
+    background: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+    height: 70px; /* Fixed height for stability */
+    width: 100%;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 20px; /* Side padding */
+}
+
+/* Logo Styling */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #27ae60; /* Tumhara Green */
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Desktop Menu (Default) */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #27ae60;
+}
+
+/* Notification Dot */
+.nav-notification-dot {
+    position: absolute;
+    top: -5px; right: -8px;
+    width: 8px; height: 8px;
+    background-color: #e74c3c;
+    border-radius: 50%;
+    display: none;
+}
+.nav-notification-dot.active { display: block; }
+
+/* Hamburger Icon (Desktop par CHUPA rahega) */
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: #333;
+    transition: all 0.3s ease-in-out; /* Smooth Animation Magic */
+    border-radius: 2px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE (Only < 768px)
+   ========================= */
+@media screen and (max-width: 768px) {
+    /* Hamburger dikhao */
+    .hamburger {
+        display: block;
+        z-index: 1001; /* Menu ke upar rahe */
+    }
+
+    /* Menu ko chupao aur style karo */
+    .nav-menu {
+        position: fixed;
+        left: -100%; /* Screen ke bahar */
+        top: 70px; /* Navbar ke neeche */
+        flex-direction: column;
+        background-color: #ffffff;
+        width: 100%;
+        text-align: center;
+        transition: left 0.4s ease-in-out; /* Slide effect */
+        box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+        padding: 30px 0;
+        gap: 20px;
+    }
+
+    /* Jab Active ho to screen par lao */
+    .nav-menu.active {
+        left: 0;
+    }
+
+    /* --- HAMBURGER TO 'X' ANIMATION --- */
+    
+    /* Bar 2 (Beech wali) gayab */
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    /* Bar 1 (Upar wali) 45 degree ghume */
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    /* Bar 3 (Niche wali) -45 degree ghume */
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><i class="fas fa-leaf"></i> Green Hut</a>
+
+        <div class="hamburger" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="menu.html" class="nav-link">Menu</a></li>
+            <li><a href="tracking.html" class="nav-link">Track Order</a></li>
+            <li><a href="staff.html" class="nav-link">Staff</a></li>
+        </ul>
+    </div>
+</nav>
+
+    <div id="app-container">
+        <header style="text-align:center; margin-bottom:30px;">
+            <h1><i class="fas fa-motorcycle"></i> Live Tracking</h1>
+            <p>See your order status in real-time</p>
+        </header>
+
+        <div id="active-orders">
+            <p style="text-align:center;">Loading orders...</p>
+        </div>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/script.js"></script> 
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Green Hut - Authentic North Indian Cuisine in Jaunpur. Order online, book tables, and enjoy delicious food.">
+    <title>Green Hut | North Indian Restaurant</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> Green Hut
+            </a>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+                <li class="nav-item"><a href="booking.html" class="nav-link">Book Table</a></li>
+                <li class="nav-item"><a href="tracking.html" class="nav-link">Track Order</a></li>
+                <li class="nav-item"><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li class="nav-item cart-icon-container">
+                    <a href="#cart" class="nav-link"><i class="fas fa-shopping-bag"></i> <span id="cart-count">0</span></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="app-container">
+
+        <section id="home" class="section active">
+            <header class="hero">
+                <div class="hero-content">
+                    <h1 class="fade-in">Welcome to <span class="highlight">Green Hut</span></h1>
+                    <p class="fade-in delay-1">Authentic North Indian Cuisine in the heart of Jaunpur</p>
+                    <div class="hero-buttons fade-in delay-2">
+                        <a class="btn btn-primary" href="menu.html">Order Now</a>
+                        <a class="btn btn-secondary" href="booking.html">Book a Table</a>
+                    </div>
+                </div>
+                <div class="hero-overlay"></div>
+            </header>
+
+            <div class="info-strip">
+                <div class="container">
+                    <div class="info-item">
+                        <i class="far fa-clock"></i>
+                        <time datetime="10:00">10:00 AM</time> - <time datetime="21:00">9:00 PM</time>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <address class="address-inline">Khanpur Akbar, Jaunpur</address>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>088536 55074</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="popular-food section-padding">
+    <div class="container">
+        <h2 class="section-title">Popular Delicacies</h2>
+        <p class="section-subtitle">Top rated dishes recommended by our chef</p>
+        
+        <div class="food-grid-static">
+            <article class="food-card">
+                <figure class="food-image">
+                    <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Paneer Butter Masala">
+                    <figcaption class="badge">Bestseller</figcaption>
+                </figure>
+                <div class="food-details">
+                    <h3>Paneer Butter Masala</h3>
+                    <p class="description">Paneer cubes in rich tomato gravy.</p>
+                    <div class="price-row">
+                        <span class="price">₹349</span>
+                        <button class="btn-icon" title="Add Paneer Butter Masala" aria-label="Add Paneer Butter Masala" onclick="location.href='menu.html'"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="food-card">
+                <figure class="food-image">
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356f36?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dal Makhani">
+                </figure>
+                <div class="food-details">
+                    <h3>Special Dal Makhani</h3>
+                    <p class="description">Slow-cooked black lentils with cream.</p>
+                    <div class="price-row">
+                        <span class="price">₹299</span>
+                        <button class="btn-icon" title="Add Dal Makhani" aria-label="Add Dal Makhani" onclick="location.href='menu.html'"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="food-card">
+                <figure class="food-image">
+                    <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Butter Naan">
+                </figure>
+                <div class="food-details">
+                    <h3>Butter Naan</h3>
+                    <p class="description">Soft tandoori bread topped with butter.</p>
+                    <div class="price-row">
+                        <span class="price">₹60</span>
+                        <button class="btn-icon" title="Add Butter Naan" aria-label="Add Butter Naan" onclick="location.href='menu.html'"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <div class="center-cta">
+            <a class="btn btn-outline" href="menu.html">View Full Menu</a>
+        </div>
+    </div>
+</section>
+
+            <section class="about-us section-padding bg-light">
+                <div class="container">
+                    <article class="about-content">
+                        <h2 class="section-title">Our Story</h2>
+                        <p>Established in 2025, <strong>Green Hut</strong> brings the rustic flavors of North India to Jaunpur. We believe in serving food that feels like home but tastes like a celebration.</p>
+                        <p>Our ingredients are locally sourced from Khanpur Akbar's finest farms to ensure freshness in every bite.</p>
+                        
+                        <div class="features-row">
+                            <div class="feature">
+                                <i class="fas fa-seedling"></i>
+                                <span>Fresh Ingredients</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-fire"></i>
+                                <span>Authentic Taste</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-heart"></i>
+                                <span>Made with Love</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <section id="menu" class="section hidden">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">Our Menu</h2>
+                </header>
+                <nav class="category-filter">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="starters">Starters</button>
+                    <button class="filter-btn" data-category="main-course">Main Course</button>
+                    <button class="filter-btn" data-category="breads">Breads</button>
+                    <button class="filter-btn" data-category="desserts">Desserts</button>
+                    <button class="filter-btn" data-category="beverages">Beverages</button>
+                </nav>
+                <div id="menu-grid" class="menu-grid">
+                    </div>
+            </div>
+        </section>
+
+        <section id="cart" class="section hidden">
+            <div class="container small-container">
+                <h2 class="section-title">Your Order</h2>
+                <div id="cart-items" class="cart-items">
+                    </div>
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span id="cart-total-price">₹0</span>
+                    </div>
+                    <div class="order-form">
+                        <div class="form-group">
+                            <label for="order-seat">Table/Seat Number (Optional)</label>
+                            <input type="text" id="order-seat" placeholder="e.g., Table 5">
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="app.placeOrder()">Place Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="section hidden">
+            <div class="container small-container">
+                <h2 class="section-title">Book a Table</h2>
+                <form id="booking-form" onsubmit="app.handleBooking(event)">
+                    <div class="form-group">
+                        <label for="booking-name">Name</label>
+                        <input type="text" id="booking-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-phone">Phone</label>
+                        <input type="tel" id="booking-phone" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-date">Date</label>
+                            <input type="date" id="booking-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-time">Time</label>
+                            <input type="time" id="booking-time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-guests">Number of Guests</label>
+                        <select id="booking-guests">
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5+">5+ People</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+                </form>
+                <div id="booking-confirmation" class="hidden"></div>
+            </div>
+        </section>
+
+        <section id="tracking" class="section hidden">
+            <div class="container small-container">
+                <h2 class="section-title">My Orders</h2>
+                <p class="section-subtitle">Track your live food status</p>
+                
+                <div id="active-orders" class="orders-list">
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">Order #GH-2025</span>
+                            <span class="order-price">₹409</span>
+                        </div>
+                        <div class="order-body">
+                            <p class="order-items">Paneer Butter Masala (1), Butter Naan (2), Coke (1)</p>
+                        </div>
+                        <div class="order-tracker">
+                            <div class="step completed">
+                                <div class="step-icon"><i class="fas fa-check"></i></div>
+                                <p>Placed</p>
+                            </div>
+                            <div class="step active">
+                                <div class="step-icon"><i class="fas fa-fire"></i></div>
+                                <p>Cooking</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-icon"><i class="fas fa-utensils"></i></div>
+                                <p>Ready</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="center-cta" style="margin-top: 20px;">
+                    <button class="btn btn-outline">View Order History</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="section hidden">
+            <div class="container">
+                <h2 class="section-title">Customer Reviews</h2>
+                <div class="reviews-container">
+                    <div id="reviews-list" class="reviews-list">
+                        </div>
+                    <div class="review-form-container">
+                        <h3>Write a Review</h3>
+                        <form id="review-form" onsubmit="app.submitReview(event)">
+                            <div class="rating-input">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                                <input type="hidden" id="review-rating" value="5">
+                            </div>
+                            <textarea id="review-text" placeholder="Share your experience..." required></textarea>
+                            <button type="submit" class="btn btn-primary">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="staff" class="section hidden">
+            <div class="container">
+                <h2 class="section-title">Staff Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Incoming Orders</h3>
+                        <div id="staff-orders-list"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Seat Bookings</h3>
+                        <div id="staff-bookings-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   <footer class="site-footer">
+    <div class="container footer-grid">
+        
+        <div class="footer-col">
+            <h3><i class="fas fa-leaf"></i> Green Hut</h3>
+            <p>Authentic flavors of North India, served with love and tradition. Experience the best dining in town.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Full Menu</a></li>
+                <li><a href="booking.html">Book A Table</a></li>
+                <li><a href="tracking.html">Track Order</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact Us</h3>
+            <ul class="contact-list">
+                <li><i class="fas fa-map-marker-alt"></i> Khanpur Akbar, Jaunpur, UP</li>
+                <li><i class="fas fa-phone-alt"></i> +91 88536 55074</li>
+                <li><i class="fas fa-envelope"></i> contact@greenhut.com</li>
+                <li><i class="fas fa-clock"></i> 10:00 AM - 11:00 PM</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Green Hut Restaurant. All Rights Reserved.</p>
+    </div>
+</footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
+<!-- <script src="js/data.js"></script> <script src="js/script.js"></script> ``` -->

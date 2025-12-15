@@ -1,0 +1,2142 @@
+:root {
+    --primary-green: #2ecc71;
+    --dark-green: #27ae60;
+    --light-green: #e9f7ef;
+    --text-dark: #2c3e50;
+    --text-light: #00000060;
+    --white: #ffffff;
+    --off-white: #f9f9f9;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+    --accent-red: #e74c3c; /* New color for badges */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--off-white); /* Simple Light Grey Background */
+    background-image: none !important;  /* Gradient hatane ke liye force */
+    line-height: 1.6;
+    padding-bottom: 50px;
+}
+
+/* Ye Animation Keyframes sabse neeche paste karna */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Typography & Semantic Tags */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--dark-green);
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+
+/* Address Styling (Semantic) */
+address {
+    font-style: normal;
+}
+
+/* Structure */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.small-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Utilities */
+.hidden { display: none !important; }
+.section-padding { padding: 60px 0; }
+.bg-light { background-color: var(--light-green); }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: var(--transition);
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-green);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid var(--primary-green);
+    color: var(--primary-green);
+    margin-left: 10px; /* Mobile adjustment handled in media queries */
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-green);
+    color: var(--white);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--text-dark);
+    color: var(--text-dark);
+}
+
+.btn-outline:hover {
+    background-color: var(--text-dark);
+    color: var(--white);
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--primary-green);
+    color: var(--white);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background: var(--dark-green);
+    transform: scale(1.1);
+}
+
+/* Sections */
+.section {
+    padding: 40px 0;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 40px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-green);
+    margin: 10px auto 0;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-green);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.nav-link:hover {
+    color: var(--primary-green);
+}
+
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+}
+
+/* Compatibility helpers: some pages use different header/nav class names */
+.site-header { background-color: var(--white); box-shadow: var(--shadow); position: sticky; top:0; z-index:1000; padding: 1rem 0; }
+.site-header .header-inner { display:flex; justify-content:space-between; align-items:center; }
+.brand { font-size:1.5rem; font-weight:700; color:var(--dark-green); display:flex; align-items:center; gap:8px }
+.nav { display:flex; gap:25px; align-items:center }
+.nav a { color: var(--text-dark); text-decoration:none; font-weight:500 }
+.order-badge { background: var(--primary-green); color:var(--white); border:none; padding:8px 12px; border-radius:999px }
+
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--text-dark);
+    transition: var(--transition);
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    border-radius: 0 0 50px 50px;
+    margin-bottom: 30px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.highlight { color: var(--primary-green); }
+
+/* Info Strip */
+.info-strip {
+    background-color: var(--white);
+    padding: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 15px;
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.info-strip .container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.info-item i { color: var(--primary-green); font-size: 1.2rem; }
+
+/* -------------------------------------- */
+/* NEW SECTIONS STYLING (Popular & About) */
+/* -------------------------------------- */
+
+/* Popular Food Card (Semantic Article) */
+.food-grid-static {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.food-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+}
+
+.food-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.food-image {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    overflow: hidden;
+    margin: 0; /* Semantic figure often has default margin */
+}
+
+.food-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.food-card:hover .food-image img {
+    transform: scale(1.05);
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--accent-red);
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.food-details {
+    padding: 20px;
+}
+
+.food-details h3 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+}
+
+.food-details .description {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    height: 40px; /* Keeps card height uniform */
+    overflow: hidden;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark-green);
+}
+
+/* About Us Section */
+.about-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-content p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.features-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    width: 250px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+}
+
+.feature i {
+    font-size: 2.5rem;
+    color: var(--primary-green);
+    margin-bottom: 15px;
+}
+
+.feature span {
+    display: block;
+
+/* Small helpers added for refactored markup */
+.address-inline { font-style: normal; display: inline; }
+.center-cta { text-align: center; margin-top: 30px; }
+
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* -------------------------------------- */
+
+/* Menu Page Grid (Reusing logic) */
+.category-filter {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--text-light);
+    background: transparent;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: var(--primary-green);
+    color: var(--white);
+    border-color: var(--primary-green);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Forms (Booking/Order) */
+form {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.form-group { margin-bottom: 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+}
+
+/* Cart Styles */
+.cart-items {
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.quantity-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Footer & Social Links */
+footer {
+    background-color: var(--text-dark);
+    color: var(--white);
+    padding: 60px 0 20px;
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-col h3 { color: var(--white); margin-bottom: 20px; }
+
+.footer-col p {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-col p i { color: var(--primary-green); }
+
+.footer-nav a {
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.footer-nav a:hover { opacity: 1; color: var(--primary-green); }
+
+/* Social Links Styling */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background-color: var(--primary-green);
+    transform: translateY(-3px);
+}
+
+/* QR Code Section */
+#qrcode {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Animation Utilities */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { opacity: 0; animation: fadeIn 0.8s ease-out forwards; }
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar .container { flex-wrap: wrap; }
+    .menu-toggle { display: block; }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: var(--white);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
+        padding: 20px 0;
+    }
+    .nav-menu.active { left: 0; }
+    
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero { height: 70vh; }
+    .form-row { grid-template-columns: 1fr; }
+    .btn-secondary { margin-left: 0; margin-top: 10px; }
+    
+    /* Center text on mobile for better UX */
+    .hero-buttons { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+}
+
+
+
+/* --- Order Tracking Section Styles --- */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.order-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    padding: 20px;
+    border-left: 5px solid #2ecc71; /* Green border for active orders */
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #333;
+}
+
+.order-items {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+/* Status Tracker (The Progress Bar) */
+.order-tracker {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-top: 20px;
+}
+
+/* Connecting Line behind steps */
+.order-tracker::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #e0e0e0;
+    z-index: 0;
+}
+
+.step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 33.33%;
+}
+
+.step-icon {
+    width: 35px;
+    height: 35px;
+    background: #fff;
+    border: 3px solid #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    color: #ccc;
+    transition: all 0.3s ease;
+}
+
+.step p {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Active State (Current Stage) */
+.step.active .step-icon {
+    border-color: #e67e22; /* Orange for cooking */
+    background: #e67e22;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(230, 126, 34, 0.4);
+}
+.step.active p { color: #e67e22; font-weight: 700; }
+
+/* Completed State (Past Stages) */
+.step.completed .step-icon {
+    border-color: #2ecc71; /* Green for done */
+    background: #2ecc71;
+    color: #fff;
+}
+.step.completed p { color: #2ecc71; }
+
+
+
+
+
+
+/* ==================== 
+   STAFF DASHBOARD CSS 
+   ==================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+
+.card h3 {
+    border-bottom: 2px solid #2ecc71;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Staff Order List Items */
+.staff-order-card {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.staff-order-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.staff-order-items {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+}
+
+.status-badge.cooking { background: #e67e22; }
+.status-badge.ready { background: #2ecc71; }
+
+/* Action Buttons */
+.staff-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-status {
+    padding: 8px 15px;
+    background: #2c3e50;
+    color: white;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.btn-status:hover {
+    background: #2ecc71;
+}
+
+
+
+
+
+
+/* --- Ready Order Alert Box --- */
+.ready-alert {
+    background-color: #e9f7ef;
+    border: 2px solid #2ecc71;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: center;
+    animation: popIn 0.5s ease;
+}
+
+.ready-alert h4 {
+    color: #27ae60;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.ready-alert p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.address-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-family: inherit;
+}
+
+.btn-whatsapp {
+    background-color: #25D366;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-whatsapp:hover {
+    background-color: #128C7E;
+    transform: translateY(-2px);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+
+
+
+
+
+
+
+
+/* ==================== 
+   CUSTOM NOTIFICATION (TOAST) CSS 
+   ==================== */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: #fff;
+    min-width: 300px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 5px solid #2ecc71; /* Green Default */
+    animation: slideIn 0.3s ease forwards;
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.toast.error { border-left-color: #e74c3c; } /* Red */
+.toast.info { border-left-color: #3498db; }  /* Blue */
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toast-icon {
+    font-size: 1.2rem;
+    color: #2ecc71;
+}
+
+.toast.error .toast-icon { color: #e74c3c; }
+
+.toast-msg {
+    color: #333;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+@keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateX(100%); }
+}
+
+
+
+
+
+
+
+/* ==================== 
+   NAVBAR NOTIFICATION DOT 
+   ==================== */
+
+/* Nav link ko relative banao taki dot uske upar aa sake */
+.nav-link, .nav a {
+    position: relative; 
+}
+
+/* Notification Dot Design */
+.nav-notification-dot {
+    position: absolute;
+    top: -5px;     /* Thoda upar */
+    right: -8px;   /* Thoda right side */
+    width: 10px;
+    height: 10px;
+    background-color: #e74c3c; /* Red Color (Visible on Green) */
+    border-radius: 50%;
+    border: 2px solid white;   /* White border taki saaf dikhe */
+    display: none; /* Default mein chupa rahega */
+    z-index: 10;
+}
+
+/* Jab active hoga to ye class lagegi */
+.nav-notification-dot.active {
+    display: block;
+    animation: pulse-red 2s infinite;
+}
+
+/* Blinking Animation */
+@keyframes pulse-red {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(231, 76, 60, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+
+
+
+
+
+
+
+/* ==================== 
+   STAFF SECURITY CSS 
+   ==================== */
+
+/* 1. Hide Staff Link from Navbar (Customer ko na dikhe) */
+.nav a[href="staff.html"] {
+    display: none; 
+}
+/* Note: Staff access karne ke liye footer me link rakh sakte ho ya seedha URL type kar sakte ho */
+
+/* 2. Login Overlay Styles */
+#login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Dark background */
+    backdrop-filter: blur(5px);
+    z-index: 9999; /* Sabse upar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.login-box h2 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-box button:hover {
+    background: #27ae60;
+}
+
+/* Jab login ho jaye to overlay hide karne ke liye class */
+.unlocked {
+    display: none !important;
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS (All Pages)
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* --- 1. GLOBAL CONTAINER ADJUSTMENTS --- */
+    .container {
+        width: 100%;
+        padding: 0 15px; /* Thoda padding side mein */
+    }
+
+    .section-padding {
+        padding: 40px 0; /* Mobile par kam gap */
+    }
+
+    /* --- 2. MENU PAGE RESPONSIVE --- */
+    .menu-grid {
+        /* Mobile par ek line me ek hi card dikhega */
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+
+    .dish-card {
+        /* Card ke andar image aur text upar-niche honge */
+        flex-direction: column; 
+    }
+
+    .dish-img {
+        width: 100%;
+        height: 200px; /* Image ki height fix */
+    }
+
+    .dish-info {
+        padding: 15px;
+    }
+
+    /* Category Buttons Scrollable (Agar button jyada hon) */
+    .category-filter {
+        display: flex;
+        overflow-x: auto; /* Side scroll allow karo */
+        white-space: nowrap;
+        padding-bottom: 10px;
+        justify-content: flex-start; /* Start se shuru ho */
+    }
+    
+    .filter-btn {
+        flex: 0 0 auto; /* Button sikde nahi */
+    }
+
+    /* --- 3. TRACKING PAGE RESPONSIVE --- */
+    .order-tracker {
+        /* Icons aur text chote karo taki fit aayein */
+        font-size: 0.8rem;
+    }
+
+    .step-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+    
+    .order-header {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .ready-alert textarea {
+        width: 100%;
+    }
+
+    /* --- 4. STAFF DASHBOARD RESPONSIVE --- */
+    .dashboard-grid {
+        /* Cards ek ke niche ek */
+        grid-template-columns: 1fr; 
+    }
+
+    .staff-order-header {
+        flex-direction: row; /* Header same line me rahe */
+        align-items: center;
+    }
+
+    .staff-actions {
+        flex-direction: column; /* Buttons upar niche */
+        gap: 8px;
+    }
+
+    .btn-status {
+        width: 100%; /* Full width buttons */
+        text-align: center;
+    }
+
+    /* --- 5. LOGIN BOX (Staff) --- */
+    .login-box {
+        width: 90%; /* Mobile par full width le */
+        padding: 20px;
+    }
+
+    /* --- 6. CART & FORMS --- */
+    .cart-panel, .review-form-container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    /* Booking Form Inputs Stack */
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL DEVICES (Phone < 400px)
+   ========================================= */
+@media screen and (max-width: 400px) {
+    .brand {
+        font-size: 1.5rem; /* Logo thoda chota */
+    }
+    
+    .dish-name h3 {
+        font-size: 1rem;
+    }
+    
+    .btn-block, .btn {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   FIX: STAFF & TRACKING MOBILE VIEW
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* --- 1. GLOBAL CONTAINER FIX --- */
+    .container, .small-container {
+        width: 100% !important;
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        margin: 0 auto;
+        overflow-x: hidden; /* Side scroll rokne ke liye */
+    }
+
+    /* --- 2. STAFF DASHBOARD FIX --- */
+    .dashboard-grid {
+        display: flex; /* Grid hata kar Flex kar diya */
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .card {
+        padding: 15px; /* Padding kam ki */
+        width: 100%;
+    }
+
+    /* Staff Order Card ke andar ka layout */
+    .staff-order-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+    }
+
+    .staff-order-items {
+        font-size: 0.9rem;
+        margin: 10px 0;
+        line-height: 1.5;
+    }
+
+    /* Buttons ko bada aur stack karo */
+    .staff-actions {
+        display: flex;
+        flex-direction: column; /* Buttons upar-neeche */
+        gap: 10px;
+        width: 100%;
+    }
+
+    .btn-status {
+        width: 100%; /* Full width button */
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    /* --- 3. TRACKING PAGE (PROGRESS BAR) FIX --- */
+    .order-card {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .order-header {
+        flex-direction: row; /* ID aur Price ek line mein */
+        font-size: 1rem;
+    }
+
+    /* Progress Bar Compact Design for Mobile */
+    .order-tracker {
+        margin-top: 25px;
+    }
+
+    /* Connecting Line adjust */
+    .order-tracker::before {
+        top: 12px; /* Line ko thoda upar shift kiya */
+    }
+
+    /* Icons chote karo */
+    .step-icon {
+        width: 25px;
+        height: 25px;
+        font-size: 0.7rem; /* Icon size chota */
+        border-width: 2px;
+        margin-bottom: 5px;
+    }
+
+    /* Text chota karo */
+    .step p {
+        font-size: 0.7rem; /* Font size kam kiya */
+    }
+
+    /* Address Box Fit karo */
+    .ready-alert {
+        padding: 10px;
+    }
+
+    .btn-whatsapp {
+        width: 100%; /* Button full width */
+        font-size: 0.9rem;
+        padding: 12px;
+    }
+}
+
+
+/* =========================================
+   MOBILE HAMBURGER MENU FIX
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+    /* Hamburger Icon Styling */
+    .menu-toggle {
+        display: block; /* Mobile par dikhega */
+        cursor: pointer;
+    }
+
+    .menu-toggle .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        transition: all 0.3s ease-in-out;
+        background-color: #333;
+    }
+
+    /* Menu List (By default screen ke bahar) */
+    .nav-menu {
+        position: fixed;
+        left: -100%; /* Left side me chupa hua */
+        top: 70px;   /* Header ke neeche */
+        gap: 0;
+        flex-direction: column;
+        background-color: #fff;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        z-index: 999;
+    }
+
+    .nav-item {
+        margin: 16px 0;
+    }
+
+    /* Jab JS se 'active' class add hogi, tab menu dikhega */
+    .nav-menu.active {
+        left: 0; /* Screen par wapas lao */
+    }
+
+    /* Hamburger Animation (X ban jayega) */
+    .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+
+
+/* =========================================
+   UNIVERSAL NAVBAR STYLES
+   ========================================= */
+
+/* Navbar Basic Styling */
+.navbar {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #27ae60;
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #27ae60;
+}
+
+.menu-toggle {
+    display: none; /* Desktop par chupa rahega */
+}
+
+/* MOBILE RESPONSIVE (Hamburger Logic) */
+@media screen and (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Mobile par dikhega */
+        cursor: pointer;
+    }
+
+    .menu-toggle .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        transition: all 0.3s ease-in-out;
+        background-color: #333;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%; /* Screen ke bahar */
+        top: 60px;   /* Navbar height ke barabar */
+        flex-direction: column;
+        background-color: #fff;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        padding: 20px 0;
+    }
+
+    .nav-menu.active {
+        left: 0; /* Screen par aayega */
+    }
+
+    .nav-item {
+        margin: 15px 0;
+    }
+
+    /* Animation for Hamburger to X */
+    .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+    .menu-toggle.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
+
+
+
+
+
+
+
+
+/* ==================== 
+   PREMIUM BOOKING PAGE DESIGN 
+   ==================== */
+
+/* Background Gradient Sirf Booking Page ke liye */
+body.booking-page {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    min-height: 100vh;
+}
+
+.booking-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: 80vh;
+}
+
+/* Glassmorphism Card Effect */
+.booking-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header Design */
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h2 {
+    color: #11998e;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.form-header p {
+    color: #666;
+}
+
+/* Form Inputs Styling */
+.booking-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.booking-card input, 
+.booking-card select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: 0.3s;
+    outline: none;
+    background: #f9f9f9;
+}
+
+.booking-card input:focus, 
+.booking-card select:focus {
+    border-color: #11998e;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(17, 153, 142, 0.1);
+}
+
+.btn-book {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to right, #11998e, #38ef7d);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-book:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(56, 239, 125, 0.4);
+}
+
+/* Mobile Fix for Form Row */
+@media screen and (max-width: 768px) {
+    .booking-card { padding: 25px; }
+    .form-row { flex-direction: column; gap: 0; }
+}
+
+
+
+
+
+
+
+/* ==================== 
+   BOOKING SUCCESS MODAL 
+   ==================== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+    border-top: 5px solid #2ecc71;
+}
+
+.modal-content h3 { color: #27ae60; margin-bottom: 10px; font-size: 1.5rem; }
+.modal-content p { color: #555; margin-bottom: 20px; font-size: 0.95rem; }
+
+.modal-details {
+    background: #f1f8e9;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.modal-btns { display: flex; flex-direction: column; gap: 10px; }
+
+.btn-preorder {
+    background: #2ecc71; color: white; padding: 12px;
+    border-radius: 50px; border: none; font-weight: bold; cursor: pointer;
+}
+
+.btn-later {
+    background: white; color: #555; padding: 12px;
+    border-radius: 50px; border: 1px solid #ccc; font-weight: bold; cursor: pointer;
+}
+
+.booking-ticket {
+    background: rgba(255,255,255,0.9);
+    border-left: 5px solid #9b59b6; /* Purple for Booking */
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+
+
+
+
+
+
+
+/* =========================
+   GRAND FOOTER STYLES
+   ========================= */
+.site-footer {
+    background-color: #1a1a1a; /* Deep Dark Grey/Black */
+    color: #ecf0f1;
+    padding-top: 60px;
+    margin-top: auto; /* Double safety for sticking to bottom */
+    font-size: 0.95rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 3 Columns Responsive */
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-col h3 {
+    color: #2ecc71; /* Green Heading */
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    text-shadow: none !important;
+}
+
+.footer-col p {
+    color: #bdc3c7;
+    line-height: 1.6;
+}
+
+/* Links Styling */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-col a:hover {
+    color: #2ecc71;
+    padding-left: 5px; /* Thoda slide effect */
+}
+
+/* Social Icons */
+.social-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    background: #333;
+    width: 40px; 
+    height: 40px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+}
+
+.social-links a:hover {
+    background: #2ecc71;
+    transform: translateY(-3px);
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    background: #000;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #333;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+/* Icons in Contact List */
+.contact-list li i {
+    color: #2ecc71;
+    margin-right: 10px;
+    width: 20px;
+}
+
+
+/* =========================================
+   MOBILE FOOTER FIX (Left Align & Clean)
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+    
+    /* 1. Grid ko Flex bana do taki control mile */
+    .footer-grid {
+        display: flex !important;
+        flex-direction: column !important; /* Ek ke niche ek */
+        gap: 30px !important; /* Beech mein gap */
+        padding: 0 15px !important; /* Side padding */
+        text-align: left !important; /* SAB KUCH LEFT MEIN */
+    }
+
+    /* 2. Har Column ke niche ek halki line de do */
+    .footer-col {
+        border-bottom: 1px solid #333; /* Dark grey line */
+        padding-bottom: 20px;
+    }
+
+    /* Aakhri column ke niche line nahi chahiye */
+    .footer-col:last-child {
+        border-bottom: none;
+    }
+
+    /* 3. Headings ko set karo */
+    .footer-col h3 {
+        font-size: 1.2rem !important;
+        margin-bottom: 15px !important;
+        border-left: 4px solid #2ecc71; /* Heading ke bagal me Green danda */
+        padding-left: 10px;
+    }
+
+    /* 4. Social Icons ko bhi Left mein rakho */
+    .social-links {
+        justify-content: flex-start !important; /* Left start */
+    }
+
+    /* 5. Copyright text chota karo */
+    .footer-bottom {
+        padding: 15px !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+
+
+
+
+
+/* =========================================
+   FIX: HOME HERO IMAGE GAP
+   ========================================= */
+
+/* 1. Main Container ka upar ka space hatao */
+#app-container, main {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* 2. Home Section ki padding hatao */
+#home {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* 3. Hero Section (Image wala part) ko upar kheecho */
+.hero {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    width: 100%;
+}
+
+/* OPTIONAL: Agar Navbar Sticky hai aur uske peeche image chahiye */
+/*
+.navbar {
+    position: relative; 
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+*/
+
+
+
+
+
+
+
+
+
+/* =========================
+   TRACKING PAGE STYLES (Swiggy Style)
+   ========================= */
+
+/* 1. Main Container Styling */
+.page-header {
+    text-align: center;
+    margin: 30px 0;
+}
+.page-header h1 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+.orders-container {
+    max-width: 600px; /* Mobile par full, Laptop par center */
+    margin: 0 auto 50px;
+    padding: 0 15px;
+}
+
+/* 2. ORDER CARD (White Box) */
+.order-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Soft Shadow */
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid #f0f0f0;
+    transition: transform 0.2s;
+}
+.order-card:hover {
+    transform: translateY(-3px); /* Thoda sa uthega hover par */
+}
+
+/* 3. Header inside Card */
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+.order-id {
+    font-weight: 700;
+    color: #333;
+    background: #f8f9fa;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+.order-price {
+    font-weight: 800;
+    color: #27ae60;
+    font-size: 1.1rem;
+}
+
+/* 4. Order Items List */
+.order-body p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* 5. TRACKER STEPS (Danda aur Gola) */
+.order-tracker {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    position: relative;
+}
+
+/* Grey Line Behind Steps */
+.order-tracker::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: #f0f0f0;
+    z-index: 0;
+}
+
+.step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 33.33%;
+}
+
+.step-icon {
+    width: 35px;
+    height: 35px;
+    background: #eee;
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    border: 3px solid white; /* Border to hide grey line behind */
+}
+
+.step p {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 6. STATUS COLORS (Active/Completed) */
+
+/* Green Tick for Completed */
+.step.completed .step-icon {
+    background: #2ecc71;
+    color: white;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+}
+.step.completed p { color: #2ecc71; }
+
+/* Orange Pulse for Active (Cooking) */
+.step.active .step-icon {
+    background: #f39c12;
+    color: white;
+    animation: pulse-orange 1.5s infinite;
+}
+.step.active p { color: #f39c12; }
+
+/* 7. READY ALERT (Green Box) */
+.ready-alert {
+    margin-top: 20px;
+    background: #e9f7ef;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #2ecc71;
+    animation: slideUp 0.5s ease;
+}
+.ready-alert h4 {
+    color: #27ae60;
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* 8. BOOKING TICKET STYLE */
+.booking-ticket {
+    background: linear-gradient(135deg, #ffffff 0%, #fbfbfb 100%);
+    border-left: 5px solid #8e44ad; /* Purple Accent */
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+}
+/* Fancy Circle Cutout effect for ticket look */
+.booking-ticket::after {
+    content: '';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: #f4f4f4; /* Match page bg */
+    border-radius: 50%;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes pulse-orange {
+    0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(243, 156, 18, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+/* =========================================
+   MODERN CHECKOUT MODAL STYLES (NEW)
+   ========================================= */
+
+/* Modal Container */
+.checkout-box {
+    max-width: 500px;
+    width: 95%;
+    padding: 25px;
+    border-radius: 20px;
+    background: #fff;
+}
+
+/* Dining Type Switch (Big Buttons) */
+.dining-options {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.option-card {
+    flex: 1;
+    border: 2px solid #eee;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #888;
+}
+.option-card i { font-size: 1.5rem; }
+.option-card:hover { background: #f9f9f9; }
+
+/* Active State (Green) */
+.option-card.active {
+    border-color: #2ecc71;
+    background: #e9f7ef;
+    color: #2ecc71;
+    font-weight: bold;
+}
+/* Hide actual Radio buttons */
+.option-card input { display: none; }
+
+
+/* --- NEW SELECTION CHIPS (For Guests & Seating) --- */
+.selection-group { margin-bottom: 20px; }
+.selection-label { 
+    font-size: 0.9rem; 
+    font-weight: 600; 
+    color: #333; 
+    margin-bottom: 10px; 
+    display: block; 
+}
+
+.chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.selection-chip {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 50px; /* Pill Shape */
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #555;
+    background: white;
+}
+
+.selection-chip:hover { transform: translateY(-2px); border-color: #2ecc71; }
+
+/* Active Chip */
+.selection-chip.selected {
+    background: #2ecc71;
+    color: white;
+    border-color: #2ecc71;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+}
+
+/* Input Fields Styling */
+.input-modern {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #f0f0f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+    background: #fafafa;
+}
+.input-modern:focus {
+    border-color: #2ecc71;
+    background: #fff;
+}
+
+/* Date Time Row */
+.date-time-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
